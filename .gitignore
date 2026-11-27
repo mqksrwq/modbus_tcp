@@ -1,0 +1,8 @@
+/build/
+.vs/
+.DS_Store
+**/.DS_Store
+ModBusEmulator/Debug/
+ModBusEmulator/ModBusEmulator/
+ModBusEmulator/x64/
+ModBusEmulator/*.vcxproj.user

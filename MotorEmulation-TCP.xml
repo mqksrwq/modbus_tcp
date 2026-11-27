@@ -1,0 +1,318 @@
+<Servers>
+	<Server>
+		<Name>ModbusDeviceHub</Name>
+		<Port>502</Port>
+		<Desc>
+		</Desc>
+		<Mode>true</Mode>
+		<BAUD>9600</BAUD>
+		<PARITY>0</PARITY>
+		<STOPS>0</STOPS>
+		<BITS>8</BITS>
+		<INTERVAL>40</INTERVAL>
+		<COMMPORT>COM8</COMMPORT>
+		<Device>
+			<Name>TemperatureSensor_1</Name>
+			<Number>1</Number>
+			<Description>Датчик температуры</Description>
+			<NoReply>false</NoReply>
+			<ReplyTimeout>0</ReplyTimeout>
+			<ReplyTimeoutTo>0</ReplyTimeoutTo>
+			<BitsMerge>false</BitsMerge>
+			<RegsMerge>false</RegsMerge>
+			<ProgID>
+			</ProgID>
+			<EnabelRepeat>false</EnabelRepeat>
+			<SendTrash>false</SendTrash>
+			<InvalidLength>false</InvalidLength>
+			<Groups>
+				<Items>
+					<Name>MainGroup</Name>
+				</Items>
+			</Groups>
+			<Register>
+				<Name>Temp</Name>
+				<Addr>0</Addr>
+				<BitAddr>0</BitAddr>
+				<vType>3</vType>
+				<Description>
+				</Description>
+				<mSpace>0</mSpace>
+				<ConstGroupName>
+				</ConstGroupName>
+				<Group>
+				</Group>
+				<Script>
+					<Line>var</Line>
+					<Line>  H, M, S, MS: Word;</Line>
+					<Line>  R: Integer;</Line>
+					<Line>begin</Line>
+					<Line>  DecodeTime(Now, H, M, S, MS);</Line>
+					<Line>  if (Now - StartTime) * 86400 &lt; 120 then</Line>
+					<Line>  begin</Line>
+					<Line>    R := MS mod 16;</Line>
+					<Line>    self := R - 15;</Line>
+					<Line>  end</Line>
+					<Line>  else</Line>
+					<Line>  begin</Line>
+					<Line>    R := MS mod 17;</Line>
+					<Line>    self := R + 50;</Line>
+					<Line>  end;</Line>
+					<Line>end;</Line>
+				</Script>
+				<ScriptStart>
+					<Line>begin</Line>
+					<Line>  StartTime := Now;</Line>
+					<Line>end;</Line>
+				</ScriptStart>
+				<ScriptStop>
+					<Line>//Скрипт на останов</Line>
+					<Line>begin</Line>
+					<Line>end;</Line>
+				</ScriptStop>
+				<RegVals>
+					<RegVal>
+						<RegFullName>ModbusDeviceHub.TemperatureSensor_1.StartTime</RegFullName>
+						<ValName>StartTime</ValName>
+					</RegVal>
+				</RegVals>
+				<WorkType>5</WorkType>
+				<DataFormat>4</DataFormat>
+				<Percent>0</Percent>
+				<Period>100</Period>
+				<RegFullName>ModbusDeviceHub.TemperatureSensor_1.Temp</RegFullName>
+				<RegsCount>2</RegsCount>
+				<Value>-5</Value>
+				<DefValue>0</DefValue>
+			</Register>
+			<Register>
+				<Name>StartTime</Name>
+				<Addr>1</Addr>
+				<BitAddr>0</BitAddr>
+				<vType>7</vType>
+				<Description>
+				</Description>
+				<mSpace>0</mSpace>
+				<ConstGroupName>
+				</ConstGroupName>
+				<Group>
+				</Group>
+				<Script>
+					<Line>//Скрипт на исполнение</Line>
+					<Line>begin</Line>
+					<Line>end;</Line>
+				</Script>
+				<ScriptStart>
+					<Line>//Скрипт на запуск</Line>
+					<Line>begin</Line>
+					<Line>end;</Line>
+				</ScriptStart>
+				<ScriptStop>
+					<Line>//Скрипт на останов</Line>
+					<Line>begin</Line>
+					<Line>end;</Line>
+				</ScriptStop>
+				<RegVals/>
+				<WorkType>5</WorkType>
+				<DataFormat>8</DataFormat>
+				<Percent>0</Percent>
+				<Period>100</Period>
+				<RegFullName>ModbusDeviceHub.TemperatureSensor_1.StartTime</RegFullName>
+				<RegsCount>4</RegsCount>
+				<Value>25.11.2026 20:27:01</Value>
+				<DefValue>0:00:00</DefValue>
+			</Register>
+		</Device>
+		<Device>
+			<Name>OilPressureSensor_1</Name>
+			<Number>2</Number>
+			<Description>датчик давления масла</Description>
+			<NoReply>false</NoReply>
+			<ReplyTimeout>0</ReplyTimeout>
+			<ReplyTimeoutTo>0</ReplyTimeoutTo>
+			<BitsMerge>false</BitsMerge>
+			<RegsMerge>false</RegsMerge>
+			<ProgID>
+			</ProgID>
+			<EnabelRepeat>false</EnabelRepeat>
+			<SendTrash>false</SendTrash>
+			<InvalidLength>false</InvalidLength>
+			<Groups>
+				<Items>
+					<Name>MainGroup</Name>
+				</Items>
+			</Groups>
+			<Register>
+				<Name>OilPress</Name>
+				<Addr>0</Addr>
+				<BitAddr>0</BitAddr>
+				<vType>3</vType>
+				<Description>
+				</Description>
+				<mSpace>0</mSpace>
+				<ConstGroupName>
+				</ConstGroupName>
+				<Group>
+				</Group>
+				<Script>
+					<Line>begin</Line>
+					<Line>  if MotorRPM &lt; 1200 then</Line>
+					<Line>    self := 25</Line>
+					<Line>  else if MotorRPM &gt; 2500 then</Line>
+					<Line>    self := 50</Line>
+					<Line>  else</Line>
+					<Line>    self := Round(25 + (MotorRPM - 1200) * 25 / 1300);</Line>
+					<Line>end;</Line>
+				</Script>
+				<ScriptStart>
+					<Line>//Скрипт на запуск</Line>
+					<Line>begin</Line>
+					<Line>end;</Line>
+				</ScriptStart>
+				<ScriptStop>
+					<Line>//Скрипт на останов</Line>
+					<Line>begin</Line>
+					<Line>end;</Line>
+				</ScriptStop>
+				<RegVals>
+					<RegVal>
+						<RegFullName>ModbusDeviceHub.MotorSensor.MotorRPM</RegFullName>
+						<ValName>MotorRPM</ValName>
+					</RegVal>
+				</RegVals>
+				<WorkType>5</WorkType>
+				<DataFormat>4</DataFormat>
+				<Percent>0</Percent>
+				<Period>1000</Period>
+				<RegFullName>ModbusDeviceHub.OilPressureSensor_1.OilPress</RegFullName>
+				<RegsCount>2</RegsCount>
+				<Value>30</Value>
+				<DefValue>0</DefValue>
+			</Register>
+		</Device>
+		<Device>
+			<Name>PowerSensor_1</Name>
+			<Number>3</Number>
+			<Description>элетросчетчик</Description>
+			<NoReply>false</NoReply>
+			<ReplyTimeout>0</ReplyTimeout>
+			<ReplyTimeoutTo>0</ReplyTimeoutTo>
+			<BitsMerge>false</BitsMerge>
+			<RegsMerge>false</RegsMerge>
+			<ProgID>
+			</ProgID>
+			<EnabelRepeat>false</EnabelRepeat>
+			<SendTrash>false</SendTrash>
+			<InvalidLength>false</InvalidLength>
+			<Groups>
+				<Items>
+					<Name>MainGroup</Name>
+				</Items>
+			</Groups>
+			<Register>
+				<Name>ActivePower</Name>
+				<Addr>0</Addr>
+				<BitAddr>0</BitAddr>
+				<vType>3</vType>
+				<Description>
+				</Description>
+				<mSpace>0</mSpace>
+				<ConstGroupName>
+				</ConstGroupName>
+				<Group>
+				</Group>
+				<Script>
+					<Line>var</Line>
+					<Line>  H, M, S, MS: Word;</Line>
+					<Line>begin</Line>
+					<Line>  DecodeTime(Now, H, M, S, MS);</Line>
+					<Line>  self := 500 + (MS mod 7501);</Line>
+					<Line>end;</Line>
+				</Script>
+				<ScriptStart>
+					<Line>//Скрипт на запуск</Line>
+					<Line>begin</Line>
+					<Line>end;</Line>
+				</ScriptStart>
+				<ScriptStop>
+					<Line>//Скрипт на останов</Line>
+					<Line>begin</Line>
+					<Line>end;</Line>
+				</ScriptStop>
+				<RegVals/>
+				<WorkType>5</WorkType>
+				<DataFormat>4</DataFormat>
+				<Percent>0</Percent>
+				<Period>1000</Period>
+				<RegFullName>ModbusDeviceHub.PowerSensor_1.ActivePower</RegFullName>
+				<RegsCount>2</RegsCount>
+				<Value>780</Value>
+				<DefValue>0</DefValue>
+			</Register>
+		</Device>
+		<Device>
+			<Name>MotorSensor</Name>
+			<Number>4</Number>
+			<Description>датчик оборотов двигателя</Description>
+			<NoReply>false</NoReply>
+			<ReplyTimeout>0</ReplyTimeout>
+			<ReplyTimeoutTo>0</ReplyTimeoutTo>
+			<BitsMerge>false</BitsMerge>
+			<RegsMerge>false</RegsMerge>
+			<ProgID>
+			</ProgID>
+			<EnabelRepeat>false</EnabelRepeat>
+			<SendTrash>false</SendTrash>
+			<InvalidLength>false</InvalidLength>
+			<Groups>
+				<Items>
+					<Name>MainGroup</Name>
+				</Items>
+			</Groups>
+			<Register>
+				<Name>MotorRPM</Name>
+				<Addr>0</Addr>
+				<BitAddr>0</BitAddr>
+				<vType>3</vType>
+				<Description>
+				</Description>
+				<mSpace>0</mSpace>
+				<ConstGroupName>
+				</ConstGroupName>
+				<Group>
+				</Group>
+				<Script>
+					<Line>var</Line>
+					<Line>  H, M, S, MS: Word;</Line>
+					<Line>  RPM: Integer;</Line>
+					<Line>begin</Line>
+					<Line>  DecodeTime(Now, H, M, S, MS);</Line>
+					<Line>  RPM := 1200 + (MS mod 1301);</Line>
+					<Line>  self := RPM;</Line>
+					<Line>end;</Line>
+				</Script>
+				<ScriptStart>
+					<Line>//Скрипт на запуск</Line>
+					<Line>begin</Line>
+					<Line>end;</Line>
+				</ScriptStart>
+				<ScriptStop>
+					<Line>//Скрипт на останов</Line>
+					<Line>begin</Line>
+					<Line>end;</Line>
+				</ScriptStop>
+				<RegVals/>
+				<WorkType>5</WorkType>
+				<DataFormat>4</DataFormat>
+				<Percent>0</Percent>
+				<Period>1000</Period>
+				<RegFullName>ModbusDeviceHub.MotorSensor.MotorRPM</RegFullName>
+				<RegsCount>2</RegsCount>
+				<Value>1480</Value>
+				<DefValue>0</DefValue>
+			</Register>
+		</Device>
+	</Server>
+	<CONSTGROUPS/>
+	<FUNCTIONS/>
+</Servers>
