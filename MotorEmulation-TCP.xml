@@ -1,6 +1,6 @@
 <Servers>
 	<Server>
-		<Name>ModbusDeviceHub</Name>
+		<Name>WorkshopTcpHub</Name>
 		<Port>502</Port>
 		<Desc>
 		</Desc>
@@ -12,7 +12,7 @@
 		<INTERVAL>40</INTERVAL>
 		<COMMPORT>COM8</COMMPORT>
 		<Device>
-			<Name>TemperatureSensor_1</Name>
+			<Name>ThermalProbe</Name>
 			<Number>1</Number>
 			<Description>Датчик температуры</Description>
 			<NoReply>false</NoReply>
@@ -27,11 +27,11 @@
 			<InvalidLength>false</InvalidLength>
 			<Groups>
 				<Items>
-					<Name>MainGroup</Name>
+					<Name>SensorValues</Name>
 				</Items>
 			</Groups>
 			<Register>
-				<Name>Temp</Name>
+				<Name>TemperatureValue</Name>
 				<Addr>0</Addr>
 				<BitAddr>0</BitAddr>
 				<vType>3</vType>
@@ -72,7 +72,7 @@
 				</ScriptStop>
 				<RegVals>
 					<RegVal>
-						<RegFullName>ModbusDeviceHub.TemperatureSensor_1.StartTime</RegFullName>
+						<RegFullName>WorkshopTcpHub.ThermalProbe.SessionStart</RegFullName>
 						<ValName>StartTime</ValName>
 					</RegVal>
 				</RegVals>
@@ -80,13 +80,13 @@
 				<DataFormat>4</DataFormat>
 				<Percent>0</Percent>
 				<Period>100</Period>
-				<RegFullName>ModbusDeviceHub.TemperatureSensor_1.Temp</RegFullName>
+				<RegFullName>WorkshopTcpHub.ThermalProbe.TemperatureValue</RegFullName>
 				<RegsCount>2</RegsCount>
 				<Value>-5</Value>
 				<DefValue>0</DefValue>
 			</Register>
 			<Register>
-				<Name>StartTime</Name>
+				<Name>SessionStart</Name>
 				<Addr>1</Addr>
 				<BitAddr>0</BitAddr>
 				<vType>7</vType>
@@ -117,14 +117,14 @@
 				<DataFormat>8</DataFormat>
 				<Percent>0</Percent>
 				<Period>100</Period>
-				<RegFullName>ModbusDeviceHub.TemperatureSensor_1.StartTime</RegFullName>
+				<RegFullName>WorkshopTcpHub.ThermalProbe.SessionStart</RegFullName>
 				<RegsCount>4</RegsCount>
 				<Value>25.11.2026 20:27:01</Value>
 				<DefValue>0:00:00</DefValue>
 			</Register>
 		</Device>
 		<Device>
-			<Name>OilPressureSensor_1</Name>
+			<Name>LubricationMonitor</Name>
 			<Number>2</Number>
 			<Description>датчик давления масла</Description>
 			<NoReply>false</NoReply>
@@ -139,11 +139,11 @@
 			<InvalidLength>false</InvalidLength>
 			<Groups>
 				<Items>
-					<Name>MainGroup</Name>
+					<Name>SensorValues</Name>
 				</Items>
 			</Groups>
 			<Register>
-				<Name>OilPress</Name>
+				<Name>OilPressureValue</Name>
 				<Addr>0</Addr>
 				<BitAddr>0</BitAddr>
 				<vType>3</vType>
@@ -176,7 +176,7 @@
 				</ScriptStop>
 				<RegVals>
 					<RegVal>
-						<RegFullName>ModbusDeviceHub.MotorSensor.MotorRPM</RegFullName>
+						<RegFullName>WorkshopTcpHub.DriveTachometer.ShaftSpeed</RegFullName>
 						<ValName>MotorRPM</ValName>
 					</RegVal>
 				</RegVals>
@@ -184,14 +184,14 @@
 				<DataFormat>4</DataFormat>
 				<Percent>0</Percent>
 				<Period>1000</Period>
-				<RegFullName>ModbusDeviceHub.OilPressureSensor_1.OilPress</RegFullName>
+				<RegFullName>WorkshopTcpHub.LubricationMonitor.OilPressureValue</RegFullName>
 				<RegsCount>2</RegsCount>
 				<Value>30</Value>
 				<DefValue>0</DefValue>
 			</Register>
 		</Device>
 		<Device>
-			<Name>PowerSensor_1</Name>
+			<Name>EnergyMeter</Name>
 			<Number>3</Number>
 			<Description>элетросчетчик</Description>
 			<NoReply>false</NoReply>
@@ -206,11 +206,11 @@
 			<InvalidLength>false</InvalidLength>
 			<Groups>
 				<Items>
-					<Name>MainGroup</Name>
+					<Name>SensorValues</Name>
 				</Items>
 			</Groups>
 			<Register>
-				<Name>ActivePower</Name>
+				<Name>PowerWatts</Name>
 				<Addr>0</Addr>
 				<BitAddr>0</BitAddr>
 				<vType>3</vType>
@@ -244,14 +244,14 @@
 				<DataFormat>4</DataFormat>
 				<Percent>0</Percent>
 				<Period>1000</Period>
-				<RegFullName>ModbusDeviceHub.PowerSensor_1.ActivePower</RegFullName>
+				<RegFullName>WorkshopTcpHub.EnergyMeter.PowerWatts</RegFullName>
 				<RegsCount>2</RegsCount>
 				<Value>780</Value>
 				<DefValue>0</DefValue>
 			</Register>
 		</Device>
 		<Device>
-			<Name>MotorSensor</Name>
+			<Name>DriveTachometer</Name>
 			<Number>4</Number>
 			<Description>датчик оборотов двигателя</Description>
 			<NoReply>false</NoReply>
@@ -266,11 +266,11 @@
 			<InvalidLength>false</InvalidLength>
 			<Groups>
 				<Items>
-					<Name>MainGroup</Name>
+					<Name>SensorValues</Name>
 				</Items>
 			</Groups>
 			<Register>
-				<Name>MotorRPM</Name>
+				<Name>ShaftSpeed</Name>
 				<Addr>0</Addr>
 				<BitAddr>0</BitAddr>
 				<vType>3</vType>
@@ -306,7 +306,7 @@
 				<DataFormat>4</DataFormat>
 				<Percent>0</Percent>
 				<Period>1000</Period>
-				<RegFullName>ModbusDeviceHub.MotorSensor.MotorRPM</RegFullName>
+				<RegFullName>WorkshopTcpHub.DriveTachometer.ShaftSpeed</RegFullName>
 				<RegsCount>2</RegsCount>
 				<Value>1480</Value>
 				<DefValue>0</DefValue>

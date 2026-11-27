@@ -22,7 +22,8 @@
     <VCProjectVersion>17.0</VCProjectVersion>
     <Keyword>Win32Proj</Keyword>
     <ProjectGuid>{b02732c0-96b5-4ea1-ab23-5ee005b95cb7}</ProjectGuid>
-    <RootNamespace>ModBusEmulator</RootNamespace>
+    <RootNamespace>ModbusTelemetryPanel</RootNamespace>
+    <ProjectName>ModbusTelemetryPanel</ProjectName>
     <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
